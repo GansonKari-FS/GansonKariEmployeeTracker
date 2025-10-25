@@ -40,10 +40,9 @@
     }
 
     init = () => {
-      // Start with some hardcoded employees
       this.addEmployee("Shira,30,20,10");
       this.addEmployee("Scott,32,18,40");
-      this.addEmployee("Kelley,28,15,8");
+      this.addEmployee("Johna,28,15,8");
 
       this.showMenu();
     };
@@ -52,15 +51,17 @@
       const [name, age, payRate, hours] = employeeData
         .split(",")
         .map((item) => item.trim());
+
       let employee;
       if (parseInt(hours) >= 40) {
         employee = new Manager(name, age, payRate);
       } else {
         employee = new PartTime(name, age, payRate, hours);
       }
+
       employee.calculatePay();
       this.employees.push(employee);
-      alert(`${name} has been added.`);
+      // No alert
       this.displayEmployees();
     };
 
@@ -71,9 +72,7 @@
           ? employee.name.toLowerCase() !== identifier.toLowerCase()
           : index !== identifier - 1
       );
-      if (this.employees.length < initialLength) {
-        alert(`Employee has been removed.`);
-      }
+      // No alert
       this.displayEmployees();
     };
 
@@ -86,7 +85,6 @@
     };
 
     displayEmployees = () => {
-      console.clear();
       console.log("ID\tName\tAge\tSalary\tHours\tPay\tF/T");
       this.employees.forEach((employee, index) => {
         console.log(
@@ -98,10 +96,11 @@
     };
 
     showMenu = () => {
-      console.clear();
+      // Don't clear!
       const choice = prompt(
         `Main Menu\n1. Add Employee\n2. Remove Employee\n3. Edit Employee\n4. Display Employees\n\nEnter selection:`
       );
+      // Clear console immediately after prompt
       console.clear();
 
       switch (choice) {
@@ -133,9 +132,10 @@
         default:
           console.log("Invalid selection, please try again.");
       }
-
-      // Wait 5 seconds (5000 ms) before re-displaying the menu
-      setTimeout(this.showMenu, 5000);
+      // Wait 5 seconds then show menu again
+      setTimeout(() => {
+        this.showMenu();
+      }, 5000);
     };
   }
 
